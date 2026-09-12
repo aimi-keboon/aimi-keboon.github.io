@@ -45,10 +45,33 @@ img{max-width:100%;display:block}
 .btn-outline{border-color:var(--forest);color:var(--forest);background:transparent}
 .btn-outline:hover{background:#eef3ef}
 .hero{
-  padding:88px 0 64px;
+  position:relative;
+  padding:110px 0 90px;
   background:
-    radial-gradient(circle at 85% 15%, rgba(217,198,163,.45), transparent 28%),
-    linear-gradient(180deg,#f9f6f0 0%,#f7f4ee 100%);
+    linear-gradient(
+      rgba(23,55,40,.55),
+      rgba(23,55,40,.68)
+    ),
+    url("img/outride-hero.jpg") center center / cover no-repeat;
+  color:#fff;
+}
+
+.hero h1{
+  color:#fff;
+}
+
+.hero .lead{
+  color:rgba(255,255,255,.9);
+  max-width:680px;
+}
+
+.hero .btn-outline{
+  border-color:#fff;
+  color:#fff;
+}
+
+.hero .btn-outline:hover{
+  background:rgba(255,255,255,.12);
 }
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .eyebrow{
@@ -516,324 +539,287 @@ textarea{min-height:110px;resize:vertical}
    MEMBERSHIP PAGE
    ========================================= */
 
-/* Membership hero */
-.membership-hero {
-  padding: 78px 0 60px;
+.membership-hero{
+  padding:78px 0 60px;
   background:
     radial-gradient(
       circle at 85% 15%,
-      rgba(217, 198, 163, 0.18),
+      rgba(217,198,163,.18),
       transparent 30%
     ),
-    linear-gradient(135deg, #173728, #2d5a41);
-  color: #fff;
+    linear-gradient(135deg,#173728,#2d5a41);
+  color:#fff;
 }
 
-.membership-hero h1 {
-  max-width: 760px;
-  margin-bottom: 16px;
+.membership-hero h1{
+  max-width:760px;
+  margin-bottom:16px;
 }
 
-.membership-hero .lead {
-  max-width: 720px;
-  color: #dfe8e2;
+.membership-hero .lead{
+  max-width:720px;
+  color:#dfe8e2;
 }
 
-/* Only one membership price card now */
-.membership-hero .pricing {
-  display: block;
-  width: 100%;
-  max-width: 430px;
-  margin-top: 32px;
+.membership-hero .pricing{
+  display:block;
+  width:100%;
+  max-width:430px;
+  margin-top:32px;
 }
 
-.membership-hero .price-card {
-  width: 100%;
-  background: #fff;
-  color: var(--ink);
-  border-radius: 26px;
-  padding: 30px;
-  box-shadow: var(--shadow);
+.membership-hero .price-card{
+  width:100%;
+  background:#fff;
+  color:var(--ink);
+  border-radius:26px;
+  padding:30px;
+  box-shadow:var(--shadow);
 }
 
-.price-large {
-  margin: 5px 0 0;
-  color: var(--forest);
-  font-size: 3rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
+.price-large{
+  margin:5px 0 0;
+  color:var(--forest);
+  font-size:3rem;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-.04em;
 }
 
-.membership-hero .price-card .note {
-  margin-top: 14px;
+.membership-hero .price-card .note{
+  margin-top:14px;
 }
 
-
-/* =========================================
-   MEMBER BENEFITS
-   ========================================= */
-
-#benefits {
-  background: var(--paper);
+#benefits{
+  background:var(--paper);
 }
 
-#benefits h2 {
-  max-width: 700px;
+#benefits h2{
+  max-width:700px;
 }
 
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 28px;
+.benefits{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:28px;
 }
 
-.benefits .card {
-  height: 100%;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(31, 42, 34, 0.05);
-  transition: 0.2s ease;
+.benefits .card{
+  height:100%;
+  padding:26px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(31,42,34,.05);
+  transition:.2s ease;
 }
 
-.benefits .card:hover {
-  border-color: #c8d5cb;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(31, 42, 34, 0.08);
+.benefits .card:hover{
+  border-color:#c8d5cb;
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(31,42,34,.08);
 }
 
-.benefits .card h3 {
-  margin-bottom: 8px;
-  color: var(--forest);
+.benefits .card h3{
+  margin-bottom:8px;
+  color:var(--forest);
 }
 
-.benefits .card p {
-  margin: 0;
-  color: var(--muted);
+.benefits .card p{
+  margin:0;
+  color:var(--muted);
 }
 
-
-/* =========================================
-   MEMBERSHIP REGISTRATION
-   ========================================= */
-
-#register {
-  padding: 76px 0;
+#register{
+  padding:76px 0;
 }
 
-/*
-  Your HTML still has class="two-col",
-  but there is now only one column.
-*/
-#register .two-col {
-  display: block;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
+#register .two-col{
+  display:block;
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
 }
 
-#register .two-col > div {
-  width: 100%;
+#register .two-col > div{
+  width:100%;
 }
 
-#register h2 {
-  margin-bottom: 10px;
+#register h2{
+  margin-bottom:10px;
 }
 
-#register .lead {
-  margin-bottom: 26px;
+#register .lead{
+  margin-bottom:26px;
 }
 
-/* Registration form card */
-#memberForm {
-  width: 100%;
-  margin-top: 0;
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--paper);
-  box-shadow: 0 10px 30px rgba(31, 42, 34, 0.06);
+#memberForm{
+  width:100%;
+  margin-top:0;
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:var(--paper);
+  box-shadow:0 10px 30px rgba(31,42,34,.06);
 }
 
-#memberForm > div:not(.flowerpot-wrap) {
-  display: grid;
-  gap: 6px;
+#memberForm > div:not(.flowerpot-wrap){
+  display:grid;
+  gap:6px;
 }
 
-#memberForm label {
-  font-weight: 700;
+#memberForm label{
+  font-weight:700;
 }
 
 #memberForm input,
-#memberForm select {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid #d7d1c6;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  transition: 0.2s ease;
+#memberForm select{
+  width:100%;
+  min-height:48px;
+  padding:12px 14px;
+  border:1px solid #d7d1c6;
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  transition:.2s ease;
 }
 
 #memberForm input:focus,
-#memberForm select:focus {
-  outline: none;
-  border-color: var(--forest);
-  box-shadow: 0 0 0 3px rgba(36, 75, 54, 0.08);
+#memberForm select:focus{
+  outline:none;
+  border-color:var(--forest);
+  box-shadow:0 0 0 3px rgba(36,75,54,.08);
 }
 
-#memberForm button[type="submit"] {
-  width: 100%;
-  min-height: 52px;
-  margin-top: 6px;
+#memberForm button[type="submit"]{
+  width:100%;
+  min-height:52px;
+  margin-top:6px;
 }
 
-
-/* =========================================
-   HONEYPOT
-   ========================================= */
-
-.flowerpot-wrap {
-  position: absolute !important;
-  left: -10000px !important;
-  top: auto !important;
-  width: 1px !important;
-  height: 1px !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-
-/* =========================================
-   TABLET
-   ========================================= */
-
-@media (max-width: 820px) {
-  .membership-hero {
-    padding: 52px 0 42px;
+@media (max-width:820px){
+  .hero{
+    padding:70px 0 60px;
+    background-position:center center;
   }
 
-  .membership-hero .pricing {
-    max-width: 360px;
-    margin-top: 24px;
+  .membership-hero{
+    padding:52px 0 42px;
   }
 
-  .membership-hero .price-card {
-    padding: 22px;
-    border-radius: 20px;
+  .membership-hero .pricing{
+    max-width:360px;
+    margin-top:24px;
   }
 
-  .price-large {
-    font-size: 2.3rem;
+  .membership-hero .price-card{
+    padding:22px;
+    border-radius:20px;
   }
 
-  .benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  .price-large{
+    font-size:2.3rem;
   }
 
-  .benefits .card {
-    padding: 16px;
-    border-radius: 16px;
+  .benefits{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
   }
 
-  #register {
-    padding: 48px 0;
+  .benefits .card{
+    padding:16px;
+    border-radius:16px;
   }
 
-  #register .two-col {
-    max-width: 680px;
+  #register{
+    padding:48px 0;
   }
 
-  #memberForm {
-    padding: 22px;
-    border-radius: 18px;
+  #register .two-col{
+    max-width:680px;
+  }
+
+  #memberForm{
+    padding:22px;
+    border-radius:18px;
   }
 }
 
-
-/* =========================================
-   MOBILE
-   Keep similar layout to desktop,
-   just scaled smaller.
-   ========================================= */
-
-@media (max-width: 560px) {
-  .membership-hero {
-    padding: 36px 0 32px;
+@media (max-width:560px){
+  .hero{
+    padding:55px 0 45px;
   }
 
-  .membership-hero h1 {
-    margin-bottom: 10px;
+  .membership-hero{
+    padding:36px 0 32px;
   }
 
-  .membership-hero .lead {
-    font-size: 0.82rem;
+  .membership-hero h1{
+    margin-bottom:10px;
   }
 
-  .membership-hero .pricing {
-    max-width: 280px;
-    margin-top: 18px;
+  .membership-hero .lead{
+    font-size:.82rem;
   }
 
-  .membership-hero .price-card {
-    padding: 16px;
-    border-radius: 16px;
+  .membership-hero .pricing{
+    max-width:280px;
+    margin-top:18px;
   }
 
-  .price-large {
-    font-size: 2rem;
+  .membership-hero .price-card{
+    padding:16px;
+    border-radius:16px;
   }
 
-  /* Keep benefits in two columns */
-  .benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 18px;
+  .price-large{
+    font-size:2rem;
   }
 
-  .benefits .card {
-    padding: 12px;
-    border-radius: 14px;
+  .benefits{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:18px;
   }
 
-  .benefits .card h3 {
-    font-size: 0.82rem;
-    line-height: 1.25;
+  .benefits .card{
+    padding:12px;
+    border-radius:14px;
   }
 
-  .benefits .card p {
-    font-size: 0.7rem;
-    line-height: 1.45;
+  .benefits .card h3{
+    font-size:.82rem;
+    line-height:1.25;
   }
 
-  #register {
-    padding: 36px 0;
+  .benefits .card p{
+    font-size:.7rem;
+    line-height:1.45;
   }
 
-  #memberForm {
-    padding: 16px;
-    border-radius: 16px;
+  #register{
+    padding:36px 0;
+  }
+
+  #memberForm{
+    padding:16px;
+    border-radius:16px;
   }
 
   #memberForm input,
-  #memberForm select {
-    min-height: 42px;
-    padding: 9px 10px;
-    font-size: 0.82rem;
+  #memberForm select{
+    min-height:42px;
+    padding:9px 10px;
+    font-size:.82rem;
   }
 
-  #memberForm label {
-    font-size: 0.8rem;
+  #memberForm label{
+    font-size:.8rem;
   }
 
-  #memberForm button[type="submit"] {
-    min-height: 46px;
+  #memberForm button[type="submit"]{
+    min-height:46px;
   }
 }
