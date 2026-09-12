@@ -1760,68 +1760,7 @@
 
       document.head.appendChild(script);
     }
-
-    function validateDatesWithBackend(checkInValue, checkOutValue) {
-      return new Promise((resolve, reject) => {
-        const callbackName =
-          "__validateBookingDates_" +
-          Date.now() +
-          "_" +
-          Math.random().toString(36).slice(2, 8);
-
-        const script = document.createElement("script");
-
-        function cleanup() {
-          try {
-            delete window[callbackName];
-          } catch (_) {
-            window[callbackName] = undefined;
-          }
-          script.remove();
-        }
-
-        window[callbackName] = function(data) {
-          cleanup();
-
-          if (data && data.ok) {
-            resolve(data);
-          } else {
-            reject(
-              new Error(
-                (data && data.error) ||
-                "Apps Script rejected the selected dates."
-              )
-            );
-          }
-        };
-
-        script.onerror = function() {
-          cleanup();
-          reject(
-            new Error(
-              "Could not reach Apps Script date validation. " +
-              "Make sure the latest web-app version is deployed."
-            )
-          );
-        };
-
-        const separator =
-          APPS_SCRIPT_BOOKING_URL.includes("?") ? "&" : "?";
-
-        script.src =
-          APPS_SCRIPT_BOOKING_URL +
-          separator +
-          "action=validateDates" +
-          "&checkIn=" + encodeURIComponent(checkInValue) +
-          "&checkOut=" + encodeURIComponent(checkOutValue) +
-          "&callback=" + encodeURIComponent(callbackName) +
-          "&_=" + Date.now();
-
-        document.head.appendChild(script);
-      });
-    }
-
-    async function submitBookingRequest() {
+    function submitBookingRequest() {
       clearNotice();
 
       if (!validateBooking()) {
@@ -1852,26 +1791,8 @@
         return;
       }
 
-      try {
-        const dateCheck = await validateDatesWithBackend(checkIn, checkOut);
-
-        if (Number(dateCheck.nights) !== diffNights(checkIn, checkOut)) {
-          showNotice(
-            `Date check mismatch. Browser says ${diffNights(checkIn, checkOut)} nights, ` +
-            `Apps Script says ${dateCheck.nights} nights. ` +
-            `Backend build: ${dateCheck.build || "unknown"}.`,
-            "error"
-          );
-          return;
-        }
-      } catch (dateError) {
-        showNotice(
-          `Date validation failed: ${dateError.message}`,
-          "error"
-        );
-        return;
-      }
-
+      // Submit directly to Apps Script. Avoid the diagnostic JSONP/date
+      // preflight because some mobile browsers can fail that request.
       const room = ROOMS[selectedRoomId];
       const nights = diffNights(checkIn, checkOut);
       const button = document.getElementById("requestButton");
