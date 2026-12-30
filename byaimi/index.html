@@ -669,6 +669,84 @@
         color: var(--accent-dark);
       }
 
+      .booking-confirmation {
+        width: min(420px, calc(100% - 32px));
+        max-height: calc(100% - 32px);
+        margin: auto;
+        padding: clamp(22px, 5vw, 32px);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow);
+        text-align: center;
+        overflow-y: auto;
+      }
+
+      .booking-confirmation:not([open]) {
+        display: none;
+      }
+
+      .booking-confirmation::backdrop {
+        background: rgba(31, 36, 33, 0.62);
+      }
+
+      .confirmation-icon {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .booking-confirmation h2 {
+        margin: 0 0 10px;
+        font-size: 1.5rem;
+        line-height: 1.25;
+      }
+
+      .booking-confirmation p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .confirmation-reference {
+        margin: 18px 0 8px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface-2);
+      }
+
+      .confirmation-reference span {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .confirmation-reference strong {
+        display: block;
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+
+      .booking-confirmation .pay-btn {
+        background: var(--accent);
+      }
+
+      .booking-confirmation .pay-btn:focus-visible {
+        outline: 3px solid var(--accent-dark);
+        outline-offset: 3px;
+      }
+
       .footer {
         padding: 56px 0;
         color: var(--muted);
@@ -1487,7 +1565,7 @@
                 instructions.
               </p>
 
-              <div id="bookingNotice" class="notice"></div>
+              <div id="bookingNotice" class="notice" role="status" tabindex="-1"></div>
             </aside>
           </div>
         </div>
@@ -1505,6 +1583,31 @@
         </div>
       </div>
     </footer>
+
+    <dialog
+      id="bookingConfirmation"
+      class="booking-confirmation"
+      aria-labelledby="bookingConfirmationTitle"
+      aria-describedby="bookingConfirmationDescription bookingConfirmationNextSteps"
+    >
+      <div class="confirmation-icon" aria-hidden="true">✓</div>
+      <h2 id="bookingConfirmationTitle">Booking request received!</h2>
+      <p id="bookingConfirmationDescription">
+        Thank you! Your booking request has been successfully sent.
+      </p>
+      <p id="bookingConfirmationNextSteps">
+        <strong>Your stay is not confirmed yet.</strong>
+        We will check availability and contact you by email or phone with
+        confirmation and payment instructions.
+      </p>
+      <div class="confirmation-reference">
+        <span>Booking reference</span>
+        <strong id="bookingConfirmationReference"></strong>
+      </div>
+      <form method="dialog">
+        <button class="pay-btn" type="submit" autofocus>Done</button>
+      </form>
+    </dialog>
 
     <div class="lightbox" id="lightbox" aria-hidden="true">
       <button type="button" id="closeLightbox" aria-label="Close image">
@@ -1846,6 +1949,29 @@
         }
       }
 
+      function showBookingConfirmation(requestId) {
+        const dialog = document.getElementById("bookingConfirmation");
+        document.getElementById("bookingConfirmationReference").textContent =
+          requestId;
+
+        if (typeof dialog.showModal === "function") {
+          if (!dialog.open) dialog.showModal();
+        } else {
+          // Keep a visible confirmation on older browsers without dialog support.
+          window.alert(
+            "Booking request received!\n\nYour stay is not confirmed yet. " +
+              "We will contact you after checking availability.\n\nReference: " +
+              requestId,
+          );
+        }
+      }
+
+      document
+        .getElementById("bookingConfirmation")
+        .addEventListener("close", () => {
+          document.getElementById("bookingNotice").focus({ preventScroll: true });
+        });
+
       function finishRequestSuccess(data = {}) {
         if (!requestSubmitting) return;
 
@@ -1867,6 +1993,8 @@
 
         activeRequestId = null;
         currentRequestId = createRequestId();
+
+        showBookingConfirmation(requestId);
       }
 
       function finishRequestError(message) {
@@ -1913,7 +2041,12 @@
 
           if (!requestSubmitting || activeRequestId !== requestId) return;
 
-          if (data && data.ok && data.found) {
+          if (
+            data &&
+            data.ok === true &&
+            data.found === true &&
+            data.requestId === requestId
+          ) {
             finishRequestSuccess({ requestId });
             return;
           }
@@ -2074,8 +2207,11 @@
         const data = event.data;
 
         if (!data || data.type !== "room-booking-response") return;
+        if (!requestSubmitting) return;
+        if (data.requestId && data.requestId !== activeRequestId) return;
 
-        if (data.ok) {
+        if (data.ok === true) {
+          if (data.requestId !== activeRequestId) return;
           finishRequestSuccess(data);
         } else {
           finishRequestError(
