@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aimi-misman.com/byaimi/sitemap.xml

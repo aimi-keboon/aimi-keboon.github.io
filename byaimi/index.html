@@ -3,11 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stay Booking</title>
-    <meta
-      name="description"
-      content="Request a stay at by Aimi Rooms and see the estimated total instantly."
-    />
+    <title>Bandar Springhill Room Rental, Port Dickson | by Aimi Rooms</title>
+    <meta name="description" content="Private rooms for rent in Bandar Springhill, Port Dickson. Queen room with air conditioning or single rooms from RM50 per night, with a 7-night minimum stay." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://aimi-misman.com/byaimi/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="by Aimi Rooms" />
+    <meta property="og:locale" content="en_MY" />
+    <meta property="og:title" content="Bandar Springhill Room Rental, Port Dickson | by Aimi Rooms" />
+    <meta property="og:description" content="Private rooms for rent in Bandar Springhill, Port Dickson. Queen room with air conditioning or single rooms from RM50 per night, with a 7-night minimum stay." />
+    <meta property="og:url" content="https://aimi-misman.com/byaimi/" />
+    <meta property="og:image" content="https://aimi-misman.com/byaimi/img/room1-queen-1.PNG" />
+    <meta property="og:image:alt" content="Queen bedroom with air conditioning at by Aimi Rooms" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bandar Springhill Room Rental, Port Dickson | by Aimi Rooms" />
+    <meta name="twitter:description" content="Private rooms for rent in Bandar Springhill, Port Dickson. Queen room with air conditioning or single rooms from RM50 per night, with a 7-night minimum stay." />
+    <meta name="twitter:image" content="https://aimi-misman.com/byaimi/img/room1-queen-1.PNG" />
+    <meta name="twitter:image:alt" content="Queen bedroom with air conditioning at by Aimi Rooms" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "@id": "https://aimi-misman.com/byaimi/#lodging",
+        "name": "by Aimi Rooms",
+        "url": "https://aimi-misman.com/byaimi/",
+        "description": "Private rooms for rent in Bandar Springhill, Port Dickson. Queen room with air conditioning or single rooms from RM50 per night, with a 7-night minimum stay.",
+        "image": [
+          "https://aimi-misman.com/byaimi/img/room1-queen-1.PNG",
+          "https://aimi-misman.com/byaimi/img/common-living-room.PNG",
+          "https://aimi-misman.com/byaimi/img/room2-single-1.PNG"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bandar Springhill, Port Dickson",
+          "addressRegion": "Negeri Sembilan",
+          "addressCountry": "MY"
+        },
+        "priceRange": "RM50–RM85 per night",
+        "currenciesAccepted": "MYR"
+      }
+    </script>
 
     <style>
       :root {
@@ -207,6 +242,35 @@
 
       section {
         padding: 46px 0;
+      }
+
+      .rental-intro {
+        padding: clamp(24px, 4vw, 48px) 0 0;
+      }
+
+      .rental-intro h1 {
+        max-width: 940px;
+        margin-bottom: 12px;
+        font-size: clamp(1.65rem, 4.5vw, 3.2rem);
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+      }
+
+      .rental-intro p {
+        max-width: 780px;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: clamp(0.88rem, 1.8vw, 1.02rem);
+      }
+
+      .rental-intro p:last-child {
+        margin-bottom: 0;
+      }
+
+      .rental-intro a {
+        color: var(--accent-dark);
+        text-decoration: underline;
+        text-underline-offset: 2px;
       }
 
       .section-heading {
@@ -1187,11 +1251,34 @@
     </header>
 
     <main id="top">
+      <section class="rental-intro" aria-labelledby="rentalTitle">
+        <div class="container">
+          <h1 id="rentalTitle">Room rental in Bandar Springhill, Port Dickson</h1>
+          <p>
+            Stay at by Aimi Rooms in Bandar Springhill, Negeri Sembilan.
+            Choose a private air-conditioned queen room or a single room
+            without air conditioning, with shared living, dining and bathroom
+            areas. Rooms start from RM50 per night with a minimum stay of
+            7 nights.
+          </p>
+          <p>
+            Looking for a Port Dickson room rental for a week or longer, whether
+            for work, a family visit or a stay in the UCSI Hospital area?
+            <a href="#rooms"><strong>View our rooms</strong></a> and
+            <a href="#booking"><strong>request your stay dates</strong></a> directly.
+          </p>
+          <p lang="ms">
+            Bilik sewa mingguan di Bandar Springhill, Port Dickson.
+            Tempoh penginapan minimum 7 malam.
+          </p>
+        </div>
+      </section>
+
       <section id="common">
         <div class="container">
           <div class="section-heading">
             <div>
-              <h2>House & common areas</h2>
+              <h2>House &amp; shared facilities</h2>
             </div>
           </div>
 
@@ -1200,22 +1287,22 @@
               <div class="common-carousel-track" id="commonCarouselTrack">
                 <div class="common-carousel-item">
                   <img
-                    loading="lazy"
-                    alt="Living area"
+                    fetchpriority="high"
+                    alt="Shared living room at by Aimi Rooms"
                     src="img/common-living-room.PNG"
                   />
                 </div>
                 <div class="common-carousel-item">
                   <img
                     loading="lazy"
-                    alt="Dining area"
+                    alt="Shared dining area"
                     src="img/common-dining-area.PNG"
                   />
                 </div>
                 <div class="common-carousel-item">
                   <img
                     loading="lazy"
-                    alt="Bathroom"
+                    alt="Shared bathroom"
                     src="img/common-bathroom.PNG"
                   />
                 </div>
@@ -1243,7 +1330,7 @@
                 <div class="common-carousel-item">
                   <img
                     loading="lazy"
-                    alt="House entrance"
+                    alt="Entrance to the house in Bandar Springhill"
                     src="img/common-entrance.PNG"
                   />
                 </div>
@@ -1274,7 +1361,7 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <h2>Choose your room</h2>
+              <h2>Private rooms for rent</h2>
             </div>
           </div>
 
@@ -1288,7 +1375,12 @@
               "img/room1-queen-3.PNG"
             ]'
               >
-                <img alt="Queen bedroom with air conditioning" />
+                <img
+                  src="img/room1-queen-1.PNG"
+                  alt="Room 1 — queen bedroom with air conditioning at by Aimi Rooms"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div class="gallery-nav">
                   <button
                     class="prev-photo"
@@ -1341,7 +1433,12 @@
               "img/room2-single-3.PNG"
             ]'
               >
-                <img alt="Single bedroom without air conditioning" />
+                <img
+                  src="img/room2-single-1.PNG"
+                  alt="Room 2 — private single bedroom without air conditioning"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div class="gallery-nav">
                   <button
                     class="prev-photo"
@@ -1394,7 +1491,12 @@
               "img/room3-single-3.PNG"
             ]'
               >
-                <img alt="Second single bedroom without air conditioning" />
+                <img
+                  src="img/room3-single-1.PNG"
+                  alt="Room 3 — private single bedroom without air conditioning"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div class="gallery-nav">
                   <button
                     class="prev-photo"
@@ -1445,7 +1547,8 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <h2>Select your stay dates</h2>
+              <h2>Request your stay dates</h2>
+              <p>Choose a room and stay for at least 7 nights. Availability is confirmed after your request is received.</p>
             </div>
           </div>
 
@@ -1576,7 +1679,7 @@
       <div class="container footer-inner">
         <div>
           <strong>by Aimi Rooms</strong><br />
-          <small>Bandar Springhill, Port Dickson.</small>
+          <small>Bandar Springhill, Port Dickson, Negeri Sembilan, Malaysia.</small>
         </div>
         <div>
           <small>© <span id="year"></span> by Aimi. All rights reserved.</small>
